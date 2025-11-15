@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="pro.min.css"> 
+    <meta charset="UTF-8">
+    <title>Nexora - Innovación Digital</title>
+</head>
+<body>
+
+    <section id="topnav">
+        <div class="nav">
+            <div class="logo">
+                <img src="" alt="Nexora Logo">
+            </div>
+            <div class="menu">
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="active">Inicio</a></li>
+                    <li><a href="servicios.html">Servicios</a></li>
+                    <li><a href="nosotros.html">Nosotros</a></li>
+                    <li><a href="proyectos.html">Proyectos</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="contact.html">Contacto</a></li>
+                    
+                    <div class="mobilenav">
+                        <hr>
+                        <li><a href="servicios.html#tech">Soluciones Tech</a></li>
+                        <li><a href="proyectos.html#exito">Casos de Éxito</a></li>
+                        <li>
+                            <button onclick="location.href='contact.html'" class="blue-btn">
+                                Solicitar Demo
+                            </button>
+                        </li>
+                    </div>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="navbar">
+        <div class="nav">
+            <div class="title">NEXORA</div>
+            <div class="menu">
+                <ul>
+                    <li><a href="servicios.html#tech">Soluciones Tech</a></li>
+                    <li><a href="proyectos.html#exito">Casos de Éxito</a></li>
+                    <li>
+                        <button onclick="location.href='contact.html'" class="blue-btn">
+                            Solicitar Demo
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="hero">
+        <div class="headtext">
+            <h4>Bienvenido a Nexora</h4>
+            <h1>Innovación Digital Acelerada.</h1>
+            <h1>Soluciones de Software a Medida.</h1>
+            <h1>Transformamos tu Visión en Realidad.</h1>
+            <h5>Tu socio estratégico en tecnología.</h5>
+        </div>
+
+        <div class="img">
+            <img src="images/hero_background.jpg" alt="Innovación Tecnológica">
+        </div>
+
+        <div class="textboxes">
+            <div class="textboxcontainer1">
+                <div class="textbox"><p>Desarrollo Ágil.</p></div>
+                <div class="textbox">
+                    <p>Expertos en Cloud y IA.</p>
+                </div>
+            </div>
+            <div class="textboxcontainer2">
+                <div class="textbox"><p>Estrategias de Crecimiento Digital.</p></div>
+                <div class="textbox"><p>Compromiso con la Calidad y Resultados.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="footer">
+        <div class="text">
+            La información y los servicios presentados en este sitio web son propiedad de Nexora. 
+            Contáctanos para descubrir cómo podemos impulsar tu negocio. 
+            Copyright © 2025 Nexora. Todos los derechos reservados.
+        </div>
+    </section>
+    
+    <script>
+        const hamburger = document.querySelector(".hamburger");
+        const navMenu = document.querySelector(".nav-menu");
+
+        hamburger.addEventListener("click", mobileMenu);
+
+        function mobileMenu() {
+            hamburger.classList.toggle("active");
+            navMenu.classList.toggle("active");
+        }
+    </script>
+
+</body>
+</html>

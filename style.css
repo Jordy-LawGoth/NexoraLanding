@@ -1,0 +1,711 @@
+/* ─────▄───▄
+─▄█▄─█▀█▀█─▄█▄
+▀▀████▄█▄████▀▀
+─────▀█▀█▀ */
+
+/* css vars */
+
+:root {
+  /* --- ADAPTADO NEXORA --- */
+  /* He cambiado los azules por tonos más corporativos/tech */
+  --blue: #007bff; /* Un azul tech estándar */
+  --dark_blue: #0056b3; /* Un azul más oscuro para hover */
+  /* --- FIN ADAPTADO --- */
+
+  --primarydark: #13161e;
+  --secondarydark: #0d1016;
+  --white: white;
+  --grey: rgba(107, 107, 107, 0.5);
+  --light_grey: rgb(187, 187, 187);
+  --black: black;
+  --active: rgb(187, 187, 187);
+}
+
+body {
+  font-family: "Roboto", sans-serif; /* Fallback a sans-serif */
+}
+
+/* font imports */
+
+/* --- ADAPTADO NEXORA --- */
+/* He comentado las fuentes "Panton" ya que no tenemos los archivos .otf */
+/* Usaremos "Roboto" en su lugar */
+/*
+@font-face {
+  font-family: "Panton";
+  src: url("../assets/fonts/Panton-BlackCaps.otf");
+}
+@font-face {
+  font-family: "Panton Normal";
+  src: url("../assets/fonts/Panton-LightCaps.otf");
+}
+*/
+/* --- FIN ADAPTADO --- */
+
+@font-face {
+  font-family: "Roboto";
+  src: url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap");
+}
+
+/* style resets */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+a {
+  text-decoration: none;
+}
+
+body {
+  background-color: var(--primarydark);
+  /* --- ADAPTADO NEXORA --- */
+  /* Añadido para evitar que el contenido se oculte bajo el topnav fijo */
+  padding-top: 56px;
+  /* --- FIN ADAPTADO --- */
+}
+
+/* buttons */
+
+.blue-btn {
+  border: none;
+  color: var(--white);
+  background-color: var(--blue);
+  border-radius: 16px;
+  padding-left: 11px;
+  padding-right: 11px;
+  padding-bottom: 5px;
+  padding-top: 5px;
+  /* --- ADAPTADO NEXORA --- */
+  font-family: "Roboto", sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  /* --- FIN ADAPTADO --- */
+  transition-duration: 250ms;
+  cursor: pointer;
+}
+
+.blue-btn:hover {
+  background-color: var(--dark_blue);
+}
+
+.transparent-btn {
+  border: none;
+  color: var(--white);
+  background-color: transparent;
+  border: 1px solid;
+  border-color: var(--white);
+  border-radius: 16px;
+  padding-left: 11px;
+  padding-right: 11px;
+  padding-bottom: 5px;
+  padding-top: 5px;
+  /* --- ADAPTADO NEXORA --- */
+  font-family: "Roboto", sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  /* --- FIN ADAPTADO --- */
+  transition-duration: 250ms;
+  cursor: pointer;
+}
+
+/* top navbar */
+
+#topnav {
+  background-color: var(--secondarydark);
+  /* --- ADAPTADO NEXORA --- */
+  /* Corregido para ser una barra fija estándar */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  /* --- FIN ADAPTADO --- */
+}
+
+#topnav .nav {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  width: 86%;
+  margin: auto;
+  height: 56px;
+  /* --- ADAPTADO NEXORA --- */
+  /* position: fixed; -> Esto era un error, lo he quitado */
+  /* --- FIN ADAPTADO --- */
+}
+
+#topnav img {
+  width: 100%;
+  max-width: 40px;
+  height: auto;
+  align-items: center;
+}
+
+#topnav ul {
+  list-style-type: none;
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#topnav li {
+  margin-left: 5vw;
+}
+
+#topnav li a {
+  color: var(--white);
+  font-family: "Roboto", sans-serif;
+  font-weight: 500;
+  font-size: 1em;
+}
+
+#topnav li a:hover {
+  color: var(--light_grey);
+  transition: 200ms;
+}
+
+#topnav .active {
+  color: var(--active) !important;
+}
+
+/* navbar (la segunda barra, ahora estática) */
+
+#navbar {
+  background-color: var(--primarydark);
+  /* --- ADAPTADO NEXORA --- */
+  /* Quitado 'position: fixed;' para que fluya bajo el topnav */
+  position: relative;
+  /* --- FIN ADAPTADO --- */
+}
+
+#navbar .nav {
+  display: flex;
+  width: 60%;
+  margin: auto;
+  justify-content: space-between;
+  align-items: center;
+  height: 56px;
+  border-bottom: 0.1vw solid;
+  border-color: var(--grey);
+}
+
+.nav .title {
+  color: var(--white);
+  /* --- ADAPTADO NEXORA --- */
+  font-family: "Roboto", sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  /* --- FIN ADAPTADO --- */
+  font-size: 1.3em;
+}
+
+.nav .pagenav {
+  color: var(--white);
+  font-family: "Roboto", sans-serif;
+  font-weight: 500;
+  font-size: 1em;
+}
+.nav .pagenav a {
+  color: var(--white);
+}
+
+#navbar ul {
+  list-style-type: none;
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* --- ADAPTADO NEXORA --- */
+  font-family: "Roboto", sans-serif;
+  font-weight: 700;
+  /* --- FIN ADAPTADO --- */
+}
+
+#navbar li {
+  margin-left: 20px;
+}
+
+#navbar li a {
+  color: var(--white);
+  font-family: "Roboto", sans-serif;
+  font-weight: 500;
+  font-size: 0.8em;
+}
+
+#navbar img {
+  width: 4em;
+  height: 4em;
+}
+
+.hamburger {
+  display: none;
+}
+
+.bar {
+  display: block;
+  width: 25px;
+  height: 3px;
+  margin: 5px auto;
+  -webkit-transition: all 0.3s ease-in-out;
+  transition: all 0.3s ease-in-out;
+  background-color: var(--white);
+}
+
+.mobilenav {
+  display: none;
+}
+
+.mobilenav hr {
+  margin-top: 5px;
+  margin-bottom: 5px;
+  border: 0.1vw solid;
+}
+
+#topnav .nav .logo {
+  margin-top: 5px;
+}
+
+@media only screen and (max-width: 800px) {
+  /* navbar */
+  #topnav ul {
+    position: fixed;
+    left: -100%;
+    top: 56px; /* Ajustado a la altura del topnav */
+    flex-direction: column;
+    background-color: var(--secondarydark);
+    width: 100%;
+    border-radius: 10px;
+    text-align: center;
+    transition: 0.3s;
+    padding-bottom: 10px; /* Añadido para espaciado */
+  }
+
+  #topnav .nav {
+    justify-content: space-between;
+  }
+
+  #topnav ul.active {
+    left: 0;
+  }
+
+  #topnav li {
+    margin: 0.5rem 0; /* Más espacio */
+  }
+
+  #topnav li a {
+    color: var(--white);
+  }
+
+  .hamburger {
+    display: block;
+    cursor: pointer;
+  }
+
+  #navbar .nav {
+    display: none;
+  }
+
+  .mobilenav button {
+    margin-bottom: 10px;
+  }
+  .mobilenav {
+    display: block;
+  }
+
+  /* text */
+
+  #hero .headtext {
+    margin-top: 2vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 8vw !important;
+  }
+
+  #hero .headtext h1 {
+    font-size: 8vw !important;
+    text-align: center; /* Centrado para móvil */
+  }
+
+  #hero .headtext h4 {
+    font-size: 5vw !important;
+  }
+  #hero .headtext h5 {
+    font-size: 5vw !important;
+  }
+  #hero .textboxes {
+    flex-direction: column !important;
+    gap: 0px !important;
+  }
+
+  .textbox p {
+    font-family: "Roboto" !important;
+  }
+
+  /* --- ADAPTADO NEXORA --- */
+  /* Estilos móviles para las nuevas secciones */
+  .service-container,
+  .team-container {
+    grid-template-columns: 1fr !important; /* Una columna en móvil */
+  }
+  /* --- FIN ADAPTADO --- */
+}
+
+@media only screen and (max-width: 850px) {
+  .container {
+    width: 90% !important;
+    margin: auto !important;
+  }
+  /* --- ADAPTADO NEXORA --- */
+  /* Hacemos el contenedor de la barra secundaria más ancho en móviles */
+  #navbar .nav {
+    width: 90% !important;
+  }
+  /* --- FIN ADAPTADO --- */
+}
+
+/* hero section */
+
+/* --- ADAPTADO NEXORA --- */
+/* #vidbg (video de fondo) eliminado, no está en el HTML */
+/* --- FIN ADAPTADO --- */
+
+#hero .headtext {
+  margin-top: 2vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 55px;
+  padding: 0 15px; /* Añadido para que no toque los bordes en móvil */
+}
+
+#hero .headtext h1 {
+  color: var(--white);
+  font-family: "Roboto", sans-serif;
+  font-weight: 800;
+  font-size: 3em;
+}
+
+#hero .headtext h4 {
+  color: var(--light_grey);
+  font-family: "Roboto", sans-serif;
+  font-weight: 500;
+  font-size: 1.2em;
+}
+#hero .headtext h5 {
+  color: var(--light_grey);
+  font-family: "Roboto", sans-serif;
+  font-weight: 500;
+  font-size: 1.2em;
+}
+
+#hero .img {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#hero .img img {
+  width: 100%;
+  max-width: 400px;
+  margin-top: -20px;
+  z-index: -100;
+  height: auto;
+  align-items: center;
+}
+
+#hero .textboxes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 50px;
+}
+#hero .textboxes .textbox {
+  max-width: 200px;
+  margin-bottom: 30px;
+  padding-top: 10px;
+  border-top: 1px solid;
+  border-color: var(--grey);
+  color: var(--white);
+}
+
+/* --- ADAPTADO NEXORA --- */
+/* #newlineup section (de "MyDrugs") eliminada */
+/* --- FIN ADAPTADO --- */
+
+
+/* --- ADAPTADO NEXORA: NUEVA SECCIÓN SERVICIOS --- */
+/* Usamos el .container para centrar el contenido */
+.container {
+  width: 60%;
+  margin: auto;
+}
+
+/* Estilos para la página de servicios (servicios.html) */
+#servicios-page {
+  padding-bottom: 40px; /* Espacio antes del footer */
+}
+
+#servicios-page .headtext,
+#about-us-page .headtext {
+  margin-top: 2vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.4; /* Ajustado para los títulos */
+  color: var(--white);
+  margin-bottom: 40px;
+  text-align: center;
+  padding: 0 15px;
+}
+
+#servicios-page .headtext h1,
+#about-us-page .headtext h1 {
+  font-family: "Roboto", sans-serif;
+  font-weight: 800;
+  font-size: 2.5em; /* Un poco más pequeño que el hero */
+}
+
+#servicios-page .headtext h4,
+#about-us-page .headtext h4 {
+  color: var(--light_grey);
+  font-family: "Roboto", sans-serif;
+  font-weight: 500;
+  font-size: 1.1em;
+}
+
+#servicios-page .headtext h5,
+#about-us-page .headtext h5 {
+  color: var(--light_grey);
+  font-family: "Roboto", sans-serif;
+  font-weight: 500;
+  font-size: 1.1em;
+}
+
+.service-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-gap: 25px;
+  color: var(--white);
+  padding: 0 15px;
+}
+
+.service-card {
+  background-color: var(--secondarydark);
+  border: 1px solid var(--grey);
+  border-radius: 8px;
+  padding: 25px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--blue);
+}
+
+.service-card .service-icon {
+  color: var(--blue);
+  margin-bottom: 20px;
+}
+
+.service-card h2 {
+  font-family: "Roboto", sans-serif;
+  font-weight: 700;
+  font-size: 1.4em;
+  margin-bottom: 15px;
+}
+
+.service-card p {
+  font-family: "Roboto", sans-serif;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--light_grey);
+}
+/* --- FIN NUEVA SECCIÓN SERVICIOS --- */
+
+
+/* --- ADAPTADO NEXORA: NUEVA SECCIÓN NOSOTROS --- */
+#about-us-page {
+  padding-bottom: 40px;
+  color: var(--white);
+}
+
+.about-container {
+  padding: 0 15px;
+}
+
+.about-content {
+  max-width: 800px;
+  margin: 0 auto 50px auto;
+  text-align: center;
+}
+
+.about-content h2 {
+  color: var(--blue);
+  font-family: "Roboto", sans-serif;
+  font-weight: 700;
+  font-size: 1.8em;
+  margin-bottom: 15px;
+}
+
+.about-content p {
+  font-family: "Roboto", sans-serif;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--light_grey);
+  margin-bottom: 25px;
+}
+
+.team-section {
+  margin-top: 40px;
+}
+
+.team-section h2 {
+  text-align: center;
+  font-family: "Roboto", sans-serif;
+  font-weight: 800;
+  font-size: 2em;
+  color: var(--white);
+  margin-bottom: 30px;
+}
+
+.team-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  grid-gap: 25px;
+}
+
+.team-member {
+  background-color: var(--secondarydark);
+  border: 1px solid var(--grey);
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+}
+
+.team-member img {
+  width: 100%;
+  max-width: 140px;
+  border-radius: 50%; /* Imagen de equipo circular */
+  border: 3px solid var(--blue);
+  margin-bottom: 15px;
+}
+
+.team-member h3 {
+  font-family: "Roboto", sans-serif;
+  font-weight: 700;
+  font-size: 1.3em;
+  color: var(--white);
+}
+
+.team-member p {
+  font-family: "Roboto", sans-serif;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--light_grey);
+  margin-top: 5px;
+}
+/* --- FIN NUEVA SECCIÓN NOSOTROS --- */
+
+
+/* --- ESTILOS GENÉRICOS (Conservados) --- */
+
+/* footer section */
+#footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  bottom: 0;
+  width: 100%;
+  height: 60px;
+  margin-top: 40px; /* Añadido para separar del contenido */
+  border-top: 1px solid var(--grey); /* Separador visual */
+}
+
+#footer .text {
+  color: var(--white);
+  padding: 5px;
+  text-align: center;
+  font-size: 0.9em;
+  color: var(--light_grey);
+}
+
+/* Estilos de páginas simples (conservados para FAQ, Contacto, etc.) */
+.safety,
+.faq,
+.contact {
+  border: 1px solid;
+  border-color: var(--white);
+  border-radius: 16px;
+  margin-top: 20px;
+  padding: 20px;
+  color: var(--white);
+  /* Usamos el .container para centrar estas páginas */
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.contact {
+  display: flex;
+  align-items: left;
+  justify-content: left;
+}
+
+.github {
+  background-color: #484f58;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--white);
+}
+
+.github i {
+  color: white;
+  font-size: 26px !important;
+}
+
+/* --- (Fin de los estilos conservados) --- */
+
+
+/* ─────▄───▄
+─▄█▄─█▀█▀█─▄█▄
+▀▀████▄█▄████▀▀
+─────▀█▀█▀ */
+
+#scrollTopBtn {
+  display: none; /* Oculto por defecto */
+  position: fixed;
+  bottom: 20px;
+  right: 30px;
+  z-index: 999;
+  border: none;
+  outline: none;
+  background-color: var(--blue);
+  color: white;
+  cursor: pointer;
+  padding: 12px 15px; /* Ligeramente más cuadrado */
+  border-radius: 50%; /* Círculo */
+  font-size: 18px; /* Tamaño del ícono (asumiendo Font Awesome) */
+  line-height: 1;
+  transition: background-color 0.3s ease;
+}
+
+#scrollTopBtn:hover {
+  background-color: var(--dark_blue);
+}
